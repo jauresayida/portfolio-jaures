@@ -40,8 +40,13 @@ export const intelliroomLinks = {
 // Ajoute tes captures (format portrait) dans public/images/intelliroom/ puis liste-les ici, par exemple :
 // export const intelliroomMobileShots = [asset('images/intelliroom/mobile-1.webp')]
 // Tant que la liste est vide, le téléphone n'apparaît pas.
-export const intelliroomMobileShots = []
-
+export const intelliroomMobileShots = [
+  asset('images/intelliroom/mobile-1.webp'),
+  asset('images/intelliroom/mobile-2.webp'),
+  asset('images/intelliroom/mobile-3.webp'),
+  asset('images/intelliroom/mobile-4.webp'),
+  asset('images/intelliroom/mobile-5.webp'),
+]
 // Galerie photo : ajoute tes images dans public/img/galerie/ puis déclare-les ici.
 // Exemple : { src: asset('img/galerie/hackathon.jpg'), fr: 'Journée de l’innovation', en: 'Innovation Day' }
 // Tant que la liste est vide, la section n'apparaît pas sur le site publié.

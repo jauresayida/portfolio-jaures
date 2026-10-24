@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 import { ArrowUpRight, ChevronLeft, ChevronRight, Code2, Maximize2, Pause, Play, X } from 'lucide-react'
-import { intelliroomLinks, intelliroomMobileShots, intelliroomShots } from '../data/site'
+import { projects } from '../data/projects'
 import { codeUi } from '../data/code'
 import CodeModal from './CodeModal'
 import { useFinePointer } from '../hooks/useMedia'
@@ -136,11 +136,11 @@ function Laptop({ src, alt, onZoom, label }) {
   )
 }
 
-/** Téléphone : n'apparaît que si tu ajoutes des captures mobiles dans site.js. */
+/** Téléphone, placé à côté de l'ordinateur : n'apparaît que si tu ajoutes des captures mobiles dans site.js. */
 function Phone({ shots, index }) {
   const src = shots[index % shots.length]
   return (
-    <div className="absolute -bottom-6 -right-2 w-[24%] min-w-[5.5rem] rotate-[5deg] sm:-right-5">
+    <div className="w-[22%] min-w-[5.25rem] max-w-[9.5rem] shrink-0">
       <div className="float rounded-[1.6rem] bg-[#1c1511] p-[0.35rem] shadow-2xl shadow-black/30 ring-1 ring-black/20">
         <div className="relative aspect-[9/19] overflow-hidden rounded-[1.25rem] bg-black">
           <AnimatePresence initial={false}>
@@ -162,7 +162,41 @@ function Phone({ shots, index }) {
   )
 }
 
-function Showcase({ t, captions }) {
+/** Projet mobile uniquement : trois téléphones côte à côte, celui du centre est mis en avant. */
+function PhoneGallery({ shots, index, onZoom, label }) {
+  const n = shots.length
+  const offsets = n >= 3 ? [-1, 0, 1] : n === 2 ? [0, 1] : [0]
+  return (
+    <div className="flex items-end justify-center gap-3 py-2 sm:gap-6">
+      {offsets.map((o) => {
+        const i = (index + o + n) % n
+        const center = o === 0 || n < 3
+        return (
+          <button
+            key={`${i}-${o}`}
+            type="button"
+            onClick={center ? onZoom : undefined}
+            aria-label={center ? label : undefined}
+            tabIndex={center ? 0 : -1}
+            className={`w-[30%] max-w-[11.5rem] shrink-0 transition duration-500 ${
+              center ? 'cursor-zoom-in' : 'scale-90 cursor-default opacity-60'
+            }`}
+          >
+            <div className={`rounded-[1.8rem] bg-[#1c1511] p-[0.4rem] shadow-2xl ring-1 ring-black/20 ${center ? 'shadow-accent/25' : 'shadow-black/20'}`}>
+              <div className="relative aspect-[9/19] overflow-hidden rounded-[1.4rem] bg-black">
+                <img src={shots[i]} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
+                <span className="absolute left-1/2 top-1.5 h-1.5 w-8 -translate-x-1/2 rounded-full bg-black/80" />
+              </div>
+            </div>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+/** Diaporama d'un projet : ordinateur (+ téléphone) ou, s'il n'y a que des captures mobiles, trois téléphones. */
+function Showcase({ t, shots, mobileShots, captions }) {
   const reduce = useReducedMotion()
   const boxRef = useRef(null)
   const inView = useInView(boxRef, { margin: '-15% 0px' })
@@ -170,126 +204,200 @@ function Showcase({ t, captions }) {
   const [zoom, setZoom] = useState(false)
   const [userPaused, setUserPaused] = useState(false)
   const [hovered, setHovered] = useState(false)
-  const count = intelliroomShots.length
+  const phoneOnly = shots.length === 0
+  const list = phoneOnly ? mobileShots : shots
+  const count = list.length
   const prev = useCallback(() => setIndex((i) => (i - 1 + count) % count), [count])
   const next = useCallback(() => setIndex((i) => (i + 1) % count), [count])
   const close = useCallback(() => setZoom(false), [])
 
   // Diaporama automatique : en pause au survol, quand l'image est agrandie, hors écran ou si le visiteur le demande
-  const playing = !reduce && !userPaused && !hovered && !zoom && inView
+  const playing = !reduce && !userPaused && !hovered && !zoom && inView && count > 1
   useEffect(() => {
     if (!playing) return
     const id = setInterval(next, AUTOPLAY_MS)
     return () => clearInterval(id)
   }, [playing, next, index])
 
+  const btn =
+    'flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition hover:border-accent hover:text-accent'
+
   return (
     <div ref={boxRef} onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)}>
-      <div className="relative pb-6">
-        <Laptop src={intelliroomShots[index]} alt={captions[index]} onZoom={() => setZoom(true)} label={t.ui.zoom} />
-        {intelliroomMobileShots.length > 0 && <Phone shots={intelliroomMobileShots} index={index} />}
-      </div>
+      {phoneOnly ? (
+        <PhoneGallery shots={mobileShots} index={index} onZoom={() => setZoom(true)} label={t.ui.zoom} />
+      ) : (
+        <div className="flex items-end gap-3 pb-3 sm:gap-5">
+          <div className="min-w-0 flex-1">
+            <Laptop src={shots[index]} alt={captions[index] ?? ''} onZoom={() => setZoom(true)} label={t.ui.zoom} />
+          </div>
+          {mobileShots.length > 0 && <Phone shots={mobileShots} index={index} />}
+        </div>
+      )}
 
       <div className="mt-3 flex items-start gap-3">
         <p className="min-h-[3rem] flex-1 text-sm leading-relaxed text-muted" aria-live="polite">
           <span className="font-semibold text-accent">
             {index + 1}/{count}
-          </span>{' '}
-          — {captions[index]}
+          </span>
+          {captions[index] ? <> — {captions[index]}</> : null}
         </p>
-        <div className="flex shrink-0 gap-2">
-          <button
-            type="button"
-            onClick={prev}
-            aria-label={t.ui.prev}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition hover:border-accent hover:text-accent"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={next}
-            aria-label={t.ui.next}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition hover:border-accent hover:text-accent"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-          {!reduce && (
-            <button
-              type="button"
-              onClick={() => setUserPaused((p) => !p)}
-              aria-label={userPaused ? t.ui.play : t.ui.pause}
-              title={userPaused ? t.ui.play : t.ui.pause}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition hover:border-accent hover:text-accent"
-            >
-              {userPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+        {count > 1 && (
+          <div className="flex shrink-0 gap-2">
+            <button type="button" onClick={prev} aria-label={t.ui.prev} className={btn}>
+              <ChevronLeft className="h-4 w-4" />
             </button>
-          )}
-        </div>
+            <button type="button" onClick={next} aria-label={t.ui.next} className={btn}>
+              <ChevronRight className="h-4 w-4" />
+            </button>
+            {!reduce && (
+              <button
+                type="button"
+                onClick={() => setUserPaused((p) => !p)}
+                aria-label={userPaused ? t.ui.play : t.ui.pause}
+                title={userPaused ? t.ui.play : t.ui.pause}
+                className={btn}
+              >
+                {userPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
-      <ul className="mt-3 grid grid-cols-7 gap-2">
-        {intelliroomShots.map((src, i) => (
-          <li key={src}>
-            <button
-              type="button"
-              onClick={() => setIndex(i)}
-              aria-label={`${i + 1}/${count}`}
-              aria-current={i === index}
-              className={`relative block w-full overflow-hidden rounded-lg border-2 transition ${
-                i === index ? 'border-accent' : 'border-transparent opacity-60 hover:opacity-100'
-              }`}
-            >
-              <img src={src} alt="" className="aspect-[16/10] w-full object-cover object-top" loading="lazy" />
-              {i === index && playing && (
-                <motion.span
-                  key={`bar-${index}`}
-                  className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-accent-2"
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: AUTOPLAY_MS / 1000, ease: 'linear' }}
+      {count > 1 && (
+        <ul className="mt-3 grid gap-2" style={{ gridTemplateColumns: `repeat(${Math.min(count, 7)}, minmax(0, 1fr))` }}>
+          {list.map((src, i) => (
+            <li key={src}>
+              <button
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-label={`${i + 1}/${count}`}
+                aria-current={i === index}
+                className={`relative block w-full overflow-hidden rounded-lg border-2 transition ${
+                  i === index ? 'border-accent' : 'border-transparent opacity-60 hover:opacity-100'
+                }`}
+              >
+                <img
+                  src={src}
+                  alt=""
+                  className={`w-full object-cover object-top ${phoneOnly ? 'aspect-[9/16]' : 'aspect-[16/10]'}`}
+                  loading="lazy"
                 />
-              )}
-            </button>
-          </li>
-        ))}
-      </ul>
+                {i === index && playing && (
+                  <motion.span
+                    key={`bar-${index}`}
+                    className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-accent-2"
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: AUTOPLAY_MS / 1000, ease: 'linear' }}
+                  />
+                )}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
 
       <AnimatePresence>
         {zoom && (
-          <Lightbox src={intelliroomShots[index]} alt={captions[index]} onClose={close} onPrev={prev} onNext={next} t={t} />
+          <Lightbox src={list[index]} alt={captions[index] ?? ''} onClose={close} onPrev={prev} onNext={next} t={t} />
         )}
       </AnimatePresence>
     </div>
   )
 }
 
-export default function Projects({ t, lang = 'fr' }) {
-  const p = t.projects
-  const f = p.featured
+/** Rangée d'onglets avec miniatures : un onglet par projet. Affichée seulement s'il y a plusieurs projets. */
+function ProjectTabs({ items, activeId, onSelect, label }) {
+  const onKey = (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+    e.preventDefault()
+    const i = items.findIndex((p) => p.id === activeId)
+    const j = (i + (e.key === 'ArrowRight' ? 1 : -1) + items.length) % items.length
+    onSelect(items[j].id)
+  }
+  return (
+    <div
+      role="tablist"
+      aria-label={label}
+      onKeyDown={onKey}
+      className="-mx-5 mb-8 flex gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+    >
+      {items.map((p) => {
+        const on = p.id === activeId
+        return (
+          <button
+            key={p.id}
+            role="tab"
+            id={`tab-${p.id}`}
+            aria-selected={on}
+            aria-controls={`panel-${p.id}`}
+            tabIndex={on ? 0 : -1}
+            type="button"
+            onClick={() => onSelect(p.id)}
+            className={`relative flex shrink-0 items-center gap-3 rounded-2xl border p-2 pr-5 text-left transition ${
+              on ? 'border-accent bg-accent-soft' : 'border-line bg-surface hover:border-accent/60'
+            }`}
+          >
+            <span className="relative h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-[#1c1511]">
+              {p.thumb ? (
+                <img src={p.thumb} alt="" className="h-full w-full object-cover object-top" loading="lazy" />
+              ) : (
+                <Code2 className="m-auto mt-3.5 h-5 w-5 text-[#f3c78f]" />
+              )}
+            </span>
+            <span>
+              <span className={`block font-display text-base font-semibold leading-tight ${on ? 'text-accent' : ''}`}>
+                {p.name}
+              </span>
+              {p.kind && <span className="block text-xs text-muted">{p.kind}</span>}
+            </span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+/** Vitrine complète d'un projet. */
+function ProjectView({ project, f, t, lang }) {
   const [codeOpen, setCodeOpen] = useState(false)
   const closeCode = useCallback(() => setCodeOpen(false), [])
+  const shots = project.shots ?? []
+  const mobileShots = project.mobileShots ?? []
+  const hasMedia = shots.length + mobileShots.length > 0
+  const links = project.links ?? {}
+  const next = f.next ?? []
+
   return (
-    <Section id="projects" eyebrow={p.eyebrow} title={p.title}>
-      <Reveal>
-        <article className="rounded-[2rem] border border-line bg-surface p-6 shadow-xl shadow-accent/5 sm:p-10">
-          <p className="inline-block rounded-full bg-gradient-to-r from-accent to-accent-2 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-on-accent">
-            {f.badge}
-          </p>
-          <h3 className="mt-5 font-display text-3xl font-semibold tracking-tight sm:text-4xl">{f.name}</h3>
-          <p className="mt-1 text-lg text-muted">{f.subtitle}</p>
+    <article
+      role="tabpanel"
+      id={`panel-${project.id}`}
+      aria-labelledby={`tab-${project.id}`}
+      className="rounded-[2rem] border border-line bg-surface p-6 shadow-xl shadow-accent/5 sm:p-10"
+    >
+      <p className="inline-block rounded-full bg-gradient-to-r from-accent to-accent-2 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-on-accent">
+        {f.badge}
+      </p>
+      <h3 className="mt-5 font-display text-3xl font-semibold tracking-tight sm:text-4xl">{f.name}</h3>
+      <p className="mt-1 text-lg text-muted">{f.subtitle}</p>
 
-          <div className="mt-10 grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <Showcase t={t} captions={f.shots} />
-            </div>
+      <div className="mt-10 grid gap-10 lg:grid-cols-12">
+        {hasMedia && (
+          <div className="lg:col-span-7">
+            <Showcase key={project.id} t={t} shots={shots} mobileShots={mobileShots} captions={f.shots ?? []} />
+          </div>
+        )}
 
-            <div className="lg:col-span-5">
-              <p className="leading-relaxed text-muted">{f.context}</p>
-              <p className="mt-4 rounded-2xl bg-accent-soft p-4 text-sm font-medium leading-relaxed text-accent">
-                {f.role}
-              </p>
+        <div className={hasMedia ? 'lg:col-span-5' : 'lg:col-span-12'}>
+          <p className="leading-relaxed text-muted">{f.context}</p>
+          {f.role && (
+            <p className="mt-4 rounded-2xl bg-accent-soft p-4 text-sm font-medium leading-relaxed text-accent">{f.role}</p>
+          )}
 
+          {f.highlights?.length > 0 && (
+            <>
               <h4 className="mt-8 font-display text-lg font-semibold">{f.highlightsTitle}</h4>
               <ul className="mt-3 space-y-2.5">
                 {f.highlights.map((item) => (
@@ -299,30 +407,36 @@ export default function Projects({ t, lang = 'fr' }) {
                   </li>
                 ))}
               </ul>
-            </div>
-          </div>
+            </>
+          )}
+        </div>
+      </div>
 
-          <div className="mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-2">
-            <div>
-              <h4 className="font-display text-lg font-semibold">{f.nextTitle}</h4>
-              <ul className="mt-3 space-y-2 text-[0.95rem] text-muted">
-                {f.next.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <ul className="flex flex-wrap gap-2">
-                {f.stack.map((item) => (
-                  <li key={item}>
-                    <Tag>{item}</Tag>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-6 flex flex-wrap gap-3">
+      <div className={`mt-10 grid gap-8 border-t border-line pt-8 ${next.length ? 'md:grid-cols-2' : ''}`}>
+        {next.length > 0 && (
+          <div>
+            <h4 className="font-display text-lg font-semibold">{f.nextTitle}</h4>
+            <ul className="mt-3 space-y-2 text-[0.95rem] text-muted">
+              {next.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div>
+          <ul className="flex flex-wrap gap-2">
+            {(f.stack ?? []).map((item) => (
+              <li key={item}>
+                <Tag>{item}</Tag>
+              </li>
+            ))}
+          </ul>
+          {(project.hasCode || links.github || links.demo) && (
+            <div className="mt-6 flex flex-wrap gap-3">
+              {project.hasCode && (
                 <button
                   type="button"
                   onClick={() => setCodeOpen(true)}
@@ -331,45 +445,80 @@ export default function Projects({ t, lang = 'fr' }) {
                   <Code2 className="h-4 w-4" />
                   {(codeUi[lang] ?? codeUi.fr).button}
                 </button>
-              </div>
-              {(intelliroomLinks.github || intelliroomLinks.demo) && (
-                <div className="mt-3 flex flex-wrap gap-3">
-                  {intelliroomLinks.github && (
-                    <a
-                      href={intelliroomLinks.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold transition hover:border-accent hover:text-accent"
-                    >
-                      <GithubIcon className="h-4 w-4" />
-                      {f.github}
-                    </a>
-                  )}
-                  {intelliroomLinks.demo && (
-                    <a
-                      href={intelliroomLinks.demo}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn-shine inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent transition hover:opacity-90"
-                    >
-                      {f.demo}
-                      <ArrowUpRight className="h-4 w-4" />
-                    </a>
-                  )}
-                </div>
+              )}
+              {links.github && (
+                <a
+                  href={links.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold transition hover:border-accent hover:text-accent"
+                >
+                  <GithubIcon className="h-4 w-4" />
+                  {t.projects.featured.github}
+                </a>
+              )}
+              {links.demo && (
+                <a
+                  href={links.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-shine inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent transition hover:opacity-90"
+                >
+                  {t.projects.featured.demo}
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
               )}
             </div>
-          </div>
-        </article>
-      </Reveal>
+          )}
+        </div>
+      </div>
 
       <AnimatePresence>{codeOpen && <CodeModal key="code" lang={lang} onClose={closeCode} />}</AnimatePresence>
+    </article>
+  )
+}
 
+export default function Projects({ t, lang = 'fr' }) {
+  const p = t.projects
+  const [activeId, setActiveId] = useState(projects[0].id)
+  const reduce = useReducedMotion()
+
+  // Les textes d'IntelliRoom viennent de content.js ; ceux des autres projets sont dans data/projects.js
+  const textOf = (project) => (project.fromContent ? p.featured : project[lang] ?? project.fr)
+  const items = projects.map((project) => ({
+    id: project.id,
+    name: textOf(project).name,
+    kind: textOf(project).kind,
+    thumb: project.thumb ?? project.shots?.[0] ?? project.mobileShots?.[0],
+  }))
+  const active = projects.find((x) => x.id === activeId) ?? projects[0]
+  // « En développement » ne répète pas les projets qui ont déjà leur propre vitrine
+  const shownNames = new Set(projects.map((x) => textOf(x).name))
+  const wip = p.wip.filter((w) => !shownNames.has(w.name))
+
+  return (
+    <Section id="projects" eyebrow={p.eyebrow} title={p.title}>
+      <Reveal>
+        {projects.length > 1 && <ProjectTabs items={items} activeId={active.id} onSelect={setActiveId} label={p.title} />}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={active.id}
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? undefined : { opacity: 0, y: -10 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <ProjectView project={active} f={textOf(active)} t={t} lang={lang} />
+          </motion.div>
+        </AnimatePresence>
+      </Reveal>
+
+      {wip.length > 0 && (
       <Reveal className="mt-16">
         <h3 className="font-display text-2xl font-semibold">{p.wipTitle}</h3>
         <p className="mt-1 text-muted">{p.wipIntro}</p>
         <div className="mt-6 grid gap-5 md:grid-cols-3">
-          {p.wip.map((item) => (
+          {wip.map((item) => (
             <SpotlightCard
               key={item.name}
               className="flex flex-col rounded-3xl border border-dashed border-line bg-surface p-6 hover:border-accent/60"
@@ -392,6 +541,7 @@ export default function Projects({ t, lang = 'fr' }) {
           ))}
         </div>
       </Reveal>
+      )}
     </Section>
   )
 }

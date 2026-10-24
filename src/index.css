@@ -21,14 +21,14 @@
 
 /* Palette : tout le marron du site se règle ici */
 :root {
-  --bg: #faf5ee;
+  --bg: white;
   --surface: #fffdf9;
   --text: #2b1d14;
   --muted: #6b5a4c;
   --line: #e7dacb;
-  --accent: #7b4421;
+  --accent: #773a13;
   --accent-2: #c0873f; /* cuivre / or : second ton pour les dégradés */
-  --accent-soft: #f0e1d0;
+  --accent-soft: #f0cba1;
   --on-accent: #fff8f0;
   --grain-opacity: 0.045;
 }
@@ -36,7 +36,7 @@
 .dark {
   --bg: black;
   --surface: #1f1611;
-  --text: #f2e8dc;
+  --text: #ffffff;
   --muted: #b3a190;
   --line: #38291f;
   --accent: #e0a070;
