@@ -6,6 +6,14 @@
 
 export const content = {
   fr: {
+    // Textes pour les moteurs de recherche et les aperçus de partage (titre ≤ 60 caractères, description ≤ 160)
+    seo: {
+      title: 'Jaurès Ayida — Développeur web & mobile, IA et robotique',
+      description:
+        'Portfolio de Jaurès Ayida, développeur web et mobile à N’Djamena (Tchad), passionné d’IA et de robotique. Projets, compétences et contact pour stage ou emploi.',
+      locale: 'fr_FR',
+      imageAlt: 'Jaurès Ayida, développeur web et mobile, passionné d’IA et de robotique',
+    },
     ui: {
       menu: 'Menu',
       lightMode: 'Passer en mode clair',
@@ -196,11 +204,6 @@ export const content = {
           stack: ['Android', 'Java'],
         },
         {
-          name: 'Vision24',
-          text: 'Application Android d’actualités, pour rester informé en un coup d’œil.',
-          stack: ['Android', 'Kotlin'],
-        },
-        {
           name: 'GlowUp',
           text: 'Application mobile de gestion du temps, de discipline et de motivation pour casser les mauvaises habitudes.',
           stack: ['Android', 'Mobile'],
@@ -319,7 +322,7 @@ export const content = {
     },
     stats: [
       { value: 3, label: 'ans d’études en génie informatique' },
-      { value: 4, label: 'projets : 1 livré, 3 en cours' },
+      { value: 3, label: 'projets : 1 livré, 2 en cours' },
       { value: 6, label: 'rôles utilisateurs gérés dans IntelliRoom' },
       { computed: 'skills', label: 'compétences techniques' },
     ],
@@ -363,6 +366,13 @@ export const content = {
   },
 
   en: {
+    seo: {
+      title: 'Jaurès Ayida — Web & Mobile Developer, AI and Robotics',
+      description:
+        'Portfolio of Jaurès Ayida, web and mobile developer in N’Djamena, Chad, passionate about AI and robotics. Projects, skills and contact for internships and jobs.',
+      locale: 'en_US',
+      imageAlt: 'Jaurès Ayida, web and mobile developer, passionate about AI and robotics',
+    },
     ui: {
       menu: 'Menu',
       lightMode: 'Switch to light mode',
@@ -409,9 +419,9 @@ export const content = {
       eyebrow: 'About',
       title: 'A curious mind, real projects',
       paragraphs: [
-        'It all began around the age of 4, in front of a Playmobil cartoon, “Super 4”: the group’s genius built automated gadgets. I told myself that one day, I would build robots too. Since then, maths, physics and technology have never left me.',
+        'It all began around the age of 4, in front of a Playmobil cartoon, “Super 4”: the genius of the group built automated gadgets. I told myself that one day, I would build robots too. Since then, maths, physics and technology have never left me.',
         'To me, development is not just about writing code: it is about turning an idea into a solution that truly helps. I designed CEFOD IntelliRoom, a complete room management system, from needs analysis to its web and mobile implementation.',
-        'My heading: artificial intelligence and robotics, with a strong interest in technology with social impact. I am also curious about computer networks and cybersecurity, which I explore alongside. Software development remains my pillar, the playground where I connect everything.',
+        'My focus: artificial intelligence and robotics, with a strong interest in technology with social impact. I am also curious about computer networks and cybersecurity, which I explore on the side. Software development remains my pillar, the playground where I connect everything.',
       ],
       factsTitle: 'At a glance',
       facts: [
@@ -490,7 +500,6 @@ export const content = {
             { name: 'CapCut', level: 'pro' },
             { name: 'Figma', level: 'pro' },
             { name: 'Filmora', level: 'pro' },
-            
           ],
         },
       ],
@@ -554,13 +563,8 @@ export const content = {
           stack: ['Android', 'Java'],
         },
         {
-          name: 'Vision24',
-          text: 'Android news app to stay informed at a glance.',
-          stack: ['Android', 'Kotlin'],
-        },
-        {
           name: 'GlowUp',
-          text: 'Mobile app for time management, discipline and motivation to break unproductive habits.',
+          text: 'Mobile app for time management, discipline and motivation, to help break bad habits.',
           stack: ['Android', 'Mobile'],
         },
       ],
@@ -676,7 +680,7 @@ export const content = {
     },
     stats: [
       { value: 3, label: 'years studying computer engineering' },
-      { value: 4, label: 'projects: 1 delivered, 3 in progress' },
+      { value: 3, label: 'projects: 1 delivered, 2 in progress' },
       { value: 6, label: 'user roles handled in IntelliRoom' },
       { computed: 'skills', label: 'technical skills' },
     ],
