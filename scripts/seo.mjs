@@ -60,6 +60,7 @@ function headBlock(lang) {
     `<title>${esc(s.title)}</title>`,
     `<meta name="description" content="${esc(s.description)}" />`,
     `<meta name="author" content="${esc(PERSON.name)}" />`,
+    `<meta name="google-site-verification" content="2bIX-yRZlcunrxbp623j_V-LXTvyT2Aiyc1gY65ZINw" />`,
     `<meta name="robots" content="index, follow, max-image-preview:large" />`,
     `<link rel="canonical" href="${urlOf(lang)}" />`,
     `<link rel="alternate" hreflang="fr" href="${urlOf('fr')}" />`,
