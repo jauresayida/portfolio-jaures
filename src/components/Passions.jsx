@@ -11,10 +11,22 @@ import {
   Mountain,
   Music,
   Rocket,
+  TrendingUp,
+  Video,
 } from 'lucide-react'
 import { Reveal, Section, SpotlightCard } from './ui'
 
-const passionIcons = { code: Code2, robot: Bot, ai: Cpu, book: BookOpen, video: Film, sport: Dumbbell, music: Music }
+const passionIcons = {
+  code: Code2,
+  robot: Bot,
+  ai: Cpu,
+  book: BookOpen,
+  video: Film,
+  content: Video,
+  finance: TrendingUp,
+  sport: Dumbbell,
+  music: Music,
+}
 const valueIcons = { curiosity: Lightbulb, leadership: Compass, challenge: Mountain, perseverance: Flame }
 
 export default function Passions({ t }) {
@@ -23,7 +35,7 @@ export default function Passions({ t }) {
     <Section id="passions" eyebrow={p.eyebrow} title={p.title}>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {p.items.map((item, i) => {
-          const Icon = passionIcons[item.id]
+          const Icon = passionIcons[item.id] ?? Lightbulb
           return (
             <Reveal key={item.id} delay={(i % 4) * 70}>
               <SpotlightCard className="h-full rounded-3xl border border-line bg-surface p-6 hover:border-accent/60">
@@ -36,8 +48,8 @@ export default function Passions({ t }) {
             </Reveal>
           )
         })}
-        {/* 8e case : la vision à 5 ans */}
-        <Reveal delay={210}>
+        {/* Dernière case : la vision à 10 ans */}
+        <Reveal delay={210} className="sm:col-span-2 lg:col-span-3">
           <div className="flex h-full flex-col rounded-3xl bg-gradient-to-br from-accent to-accent-2 p-6 text-on-accent shadow-lg shadow-accent/20">
             <Rocket className="h-6 w-6" />
             <h3 className="mt-4 font-display text-lg font-semibold">{p.visionTitle}</h3>
@@ -50,7 +62,7 @@ export default function Passions({ t }) {
         <h3 className="font-display text-2xl font-semibold">{p.valuesTitle}</h3>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {p.values.map((value, i) => {
-            const Icon = valueIcons[value.id]
+            const Icon = valueIcons[value.id] ?? Lightbulb
             return (
               <SpotlightCard key={value.id} className="rounded-3xl bg-accent-soft p-6">
                 <div className="flex items-center justify-between text-accent">

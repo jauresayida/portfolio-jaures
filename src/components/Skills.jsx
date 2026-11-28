@@ -1,11 +1,13 @@
-import { Bot, Code2, Network, Palette, Smartphone, Layers } from 'lucide-react'
+import { Bot, Code2, Database, Layers, Network, Palette, Printer, Smartphone } from 'lucide-react'
 import { Reveal, Section, SpotlightCard } from './ui'
 
 const icons = {
   web: Code2,
   mobile: Smartphone,
   ai: Bot,
+  data: Database,
   network: Network,
+  print: Printer,
   method: Layers,
   design: Palette,
 }
@@ -41,7 +43,7 @@ export default function Skills({ t }) {
 
       <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {s.groups.map((group, i) => {
-          const Icon = icons[group.id]
+          const Icon = icons[group.id] ?? Layers
           return (
             <Reveal key={group.id} delay={(i % 3) * 80}>
               <SpotlightCard className="h-full rounded-3xl border border-line bg-surface p-6 hover:border-accent/60">
