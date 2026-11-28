@@ -112,14 +112,36 @@ export const content = {
           ],
         },
         {
+          id: 'data',
+          title: 'Analyse & collecte de données',
+          items: [
+            { name: 'IBM SPSS', level: 'pro' },
+            { name: 'Power BI', level: 'pro' },
+            { name: 'ODK Collect', level: 'pro' },
+            { name: 'KoboCollect', level: 'pro' },
+            { name: 'Excel', level: 'pro' },
+          ],
+        },
+        {
           id: 'network',
           title: 'Réseaux, sécurité & maintenance',
           items: [
             { name: 'Maintenance des équipements informatiques', level: 'pro' },
+            { name: 'Installation de Windows · Office · activation', level: 'pro' },
             { name: 'Support IT · assistance utilisateurs', level: 'pro' },
             { name: 'Microsoft Office', level: 'pro' },
             { name: 'Réseaux informatiques', level: 'learn' },
             { name: 'Cybersécurité (exploration)', level: 'learn' },
+          ],
+        },
+        {
+          id: 'print',
+          title: 'Imprimerie & finition',
+          items: [
+            { name: 'Impression & copie (noir-blanc, couleur)', level: 'pro' },
+            { name: 'Reliure', level: 'pro' },
+            { name: 'Plastification de documents', level: 'pro' },
+            { name: 'Flocage de t-shirts', level: 'pro' },
           ],
         },
         {
@@ -148,6 +170,7 @@ export const content = {
       soft: [
         'Leadership',
         'Travail en équipe',
+        'Pédagogie',
         'Discipline',
         'Adaptabilité',
         'Créativité',
@@ -217,6 +240,12 @@ export const content = {
       types: { work: 'Expérience', edu: 'Formation', volunteer: 'Bénévolat' },
       items: [
         {
+          type: 'work',
+          date: 'Nov. 2026 – Aujourd’hui',
+          title: 'Stagiaire · LOGICIELS DE GESTION',
+          text: 'Stage professionnel en informatique : prise en charge des équipements (PC, installation de Windows et Office, activation), maintenance informatique et gestion de l’imprimerie (reliure, impression et copie noir-blanc/couleur, plastification, flocage de t-shirts). Formations animées : initiation à l’informatique et Excel débutant. Prise en main d’outils d’analyse et de collecte de données : IBM SPSS, Power BI, ODK Collect, KoboCollect.',
+        },
+        {
           type: 'volunteer',
           date: 'Janv. – Sept. 2026',
           title: 'Bénévole · CEFOD Business School',
@@ -263,6 +292,8 @@ export const content = {
         { id: 'ai', title: 'Intelligence artificielle', text: 'Comprendre et exploiter ce qui change le monde.' },
         { id: 'book', title: 'Lecture', text: 'Pour nourrir la curiosité.' },
         { id: 'video', title: 'Montage vidéo', text: 'Raconter des histoires en images.' },
+        { id: 'content', title: 'Création de contenu', text: 'Mon rêve : devenir un très grand youtubeur et partager ce que j’apprends.' },
+        { id: 'finance', title: 'Entrepreneuriat & finance', text: 'Actionnariat, trading, cryptomonnaies : comprendre comment créer de la valeur.' },
         { id: 'sport', title: 'Sport', text: 'Discipline du corps, clarté de l’esprit.' },
         { id: 'music', title: 'Musique', text: 'Une pause qui recharge.' },
       ],
@@ -309,7 +340,8 @@ export const content = {
       strengthsTitle: 'Mes atouts',
       strengths: [
         'Un projet complet livré : CEFOD IntelliRoom (Laravel, React, React Native)',
-        'Polyvalent : développement web & mobile, IA générative, support informatique',
+        'Polyvalent : développement web & mobile, IA générative, support et maintenance informatique',
+        'Données & formation : IBM SPSS, Power BI, ODK/Kobo Collect, et formations animées (informatique, Excel)',
         'Engagé : bénévolat (OVA, CEFOD Business School) et sens du leadership',
       ],
       lookingTitle: 'Je cherche',
@@ -471,14 +503,36 @@ export const content = {
           ],
         },
         {
+          id: 'data',
+          title: 'Data analysis & collection',
+          items: [
+            { name: 'IBM SPSS', level: 'pro' },
+            { name: 'Power BI', level: 'pro' },
+            { name: 'ODK Collect', level: 'pro' },
+            { name: 'KoboCollect', level: 'pro' },
+            { name: 'Excel', level: 'pro' },
+          ],
+        },
+        {
           id: 'network',
           title: 'Networks, security & maintenance',
           items: [
             { name: 'IT equipment maintenance', level: 'pro' },
+            { name: 'Windows · Office installation & activation', level: 'pro' },
             { name: 'IT support · user assistance', level: 'pro' },
             { name: 'Microsoft Office', level: 'pro' },
             { name: 'Computer networks', level: 'learn' },
             { name: 'Cybersecurity (exploring)', level: 'learn' },
+          ],
+        },
+        {
+          id: 'print',
+          title: 'Printing & finishing',
+          items: [
+            { name: 'Printing & copying (black & white, colour)', level: 'pro' },
+            { name: 'Book binding', level: 'pro' },
+            { name: 'Document lamination', level: 'pro' },
+            { name: 'T-shirt flocking', level: 'pro' },
           ],
         },
         {
@@ -507,6 +561,7 @@ export const content = {
       soft: [
         'Leadership',
         'Teamwork',
+        'Teaching',
         'Discipline',
         'Adaptability',
         'Creativity',
@@ -576,6 +631,12 @@ export const content = {
       types: { work: 'Experience', edu: 'Education', volunteer: 'Volunteering' },
       items: [
         {
+          type: 'work',
+          date: 'Nov. 2026 – Present',
+          title: 'Intern · LOGICIELS DE GESTION',
+          text: 'Professional IT internship: equipment handling (PCs, Windows and Office installation, activation), IT maintenance and print shop management (binding, black & white/colour printing and copying, lamination, T-shirt flocking). Trainings delivered: introduction to computing and beginner Excel. Hands-on with data analysis and collection tools: IBM SPSS, Power BI, ODK Collect, KoboCollect.',
+        },
+        {
           type: 'volunteer',
           date: 'Jan. – Sept. 2026',
           title: 'Volunteer · CEFOD Business School',
@@ -622,6 +683,8 @@ export const content = {
         { id: 'ai', title: 'Artificial intelligence', text: 'Understanding and using what is changing the world.' },
         { id: 'book', title: 'Reading', text: 'To feed curiosity.' },
         { id: 'video', title: 'Video editing', text: 'Telling stories through images.' },
+        { id: 'content', title: 'Content creation', text: 'My dream: becoming a major YouTuber and sharing what I learn.' },
+        { id: 'finance', title: 'Entrepreneurship & finance', text: 'Shareholding, trading, cryptocurrencies: understanding how value is created.' },
         { id: 'sport', title: 'Sport', text: 'Discipline for the body, clarity for the mind.' },
         { id: 'music', title: 'Music', text: 'A break that recharges me.' },
       ],
@@ -667,7 +730,8 @@ export const content = {
       strengthsTitle: 'My strengths',
       strengths: [
         'A complete project delivered: CEFOD IntelliRoom (Laravel, React, React Native)',
-        'Versatile: web & mobile development, generative AI, IT support',
+        'Versatile: web & mobile development, generative AI, IT support and maintenance',
+        'Data & training: IBM SPSS, Power BI, ODK/Kobo Collect, and trainings delivered (computing, Excel)',
         'Committed: volunteering (OVA, CEFOD Business School) and leadership',
       ],
       lookingTitle: 'I am looking for',
